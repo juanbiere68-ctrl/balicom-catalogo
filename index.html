@@ -609,6 +609,7 @@ document.getElementById("thc-grid").innerHTML = THC_PRODUCTS.map((p, i) => rende
 <script>
 (function(){
   var MID = Date.parse("2027-01-01T00:00:00-03:00");
+  var FIX = Date.parse("2027-01-01T00:15:00-03:00");
   var END = Date.parse("2027-01-03T00:00:00-03:00");
   var bar = document.getElementById("ny-bar"), hero = document.querySelector(".hero");
   var done = false, timer;
@@ -620,6 +621,8 @@ document.getElementById("thc-grid").innerHTML = THC_PRODUCTS.map((p, i) => rende
     if (now < MID){
       var s = Math.ceil((MID - now) / 1000);
       bar.innerHTML = "Faltan <b>" + z(Math.floor(s / 3600)) + ":" + z(Math.floor(s / 60) % 60) + ":" + z(s % 60) + "</b> para el 2027";
+    } else if (now >= FIX){
+      if (done !== "fijo"){ done = "fijo"; bar.textContent = "🎆 ¡FELIZ AÑO NUEVO! 🎆"; }
     } else if (!done){
       done = true;
       bar.textContent = "¡Feliz 2027! 🎆 Gracias por elegirnos este año";
