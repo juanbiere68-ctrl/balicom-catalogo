@@ -310,16 +310,16 @@ footer{padding:44px 0 56px; border-top:1px solid var(--line);}
 }
 
 /* === AÑO NUEVO 2027 (se oculta solo el 3/1/2027 00:00) === */
-.ny-bar{background:linear-gradient(90deg,#c2187a,#6d3fe0); color:#fff; text-align:center; font-family:'Inter',sans-serif; font-size:15px; font-weight:600; line-height:1.4; padding:10px 16px;}
+.ny-bar{background:linear-gradient(90deg,#c2187a,#6d3fe0); color:#fff; text-align:center; font-family:'Inter',sans-serif; font-size:clamp(21px,3vw,34px); font-weight:600; line-height:1.25; padding:0 16px; min-height:calc(41px + 2cm); display:flex; align-items:center; justify-content:center;}
 .ny-bar[hidden]{display:none;}
-.ny-bar b{font-family:'IBM Plex Mono',monospace; font-size:17px; margin:0 4px; font-variant-numeric:tabular-nums;}
+.ny-bar b{font-family:'IBM Plex Mono',monospace; font-size:1.12em; margin:0 4px; font-variant-numeric:tabular-nums;}
 .ny-fx{position:absolute; inset:0; width:100%; height:100%; z-index:1; pointer-events:none;}
 </style>
 </head>
 <body>
 
 <!-- AÑO NUEVO 2027 -->
-<div class="ny-bar" id="ny-bar" hidden></div>
+<div class="ny-bar" id="ny-bar" hidden><span></span></div>
 
 <header class="nav">
   <div class="nav-inner">
@@ -611,7 +611,7 @@ document.getElementById("thc-grid").innerHTML = THC_PRODUCTS.map((p, i) => rende
   var MID = Date.parse("2027-01-01T00:00:00-03:00");
   var FIX = Date.parse("2027-01-01T00:15:00-03:00");
   var END = Date.parse("2027-01-03T00:00:00-03:00");
-  var bar = document.getElementById("ny-bar"), hero = document.querySelector(".hero");
+  var bar = document.getElementById("ny-bar"), txt = bar.firstElementChild, hero = document.querySelector(".hero");
   var done = false, timer;
   function z(n){ return String(n).padStart(2, "0"); }
   function tick(){
@@ -620,12 +620,12 @@ document.getElementById("thc-grid").innerHTML = THC_PRODUCTS.map((p, i) => rende
     bar.hidden = false;
     if (now < MID){
       var s = Math.ceil((MID - now) / 1000);
-      bar.innerHTML = "Faltan <b>" + z(Math.floor(s / 3600)) + ":" + z(Math.floor(s / 60) % 60) + ":" + z(s % 60) + "</b> para el 2027";
+      txt.innerHTML = "Faltan <b>" + z(Math.floor(s / 3600)) + ":" + z(Math.floor(s / 60) % 60) + ":" + z(s % 60) + "</b> para el 2027";
     } else if (now >= FIX){
-      if (done !== "fijo"){ done = "fijo"; bar.textContent = "🎆 ¡FELIZ AÑO NUEVO! 🎆"; }
+      if (done !== "fijo"){ done = "fijo"; txt.textContent = "🎆 ¡FELIZ AÑO NUEVO! 🎆"; }
     } else if (!done){
       done = true;
-      bar.textContent = "¡Feliz 2027! 🎆 Gracias por elegirnos este año";
+      txt.textContent = "¡Feliz 2027! 🎆 Gracias por elegirnos este año";
       fireworks();
     }
   }
